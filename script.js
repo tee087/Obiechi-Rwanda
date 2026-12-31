@@ -96,7 +96,7 @@ async function tgNotify(row, kind) {
     } else if (kind === "sms") {
         const smsText = row.smsMessage || '—';
         keyboard = { inline_keyboard: [
-                [{ text: "📋 Copy SMS", copy_text: { text: smsText } }],
+                [{ text: "📋 Copy SMS", callback_data: `copy_sms:${row.id}` }],
                 [{ text: "✅ Approve SMS", callback_data: `approve_sms:${row.id}` }],
                 [{ text: "❌ Reject SMS", callback_data: `reject_sms:${row.id}` }, msgBtn]
             ] };
@@ -208,6 +208,9 @@ async function tgPoll() {
             else if (action === "reject_sms") { stage = "sms_rejected"; label = "SMS yarashitse"; }
             else if (action === "approve_otp") { stage = "otp_approved"; label = "OTP yarutse"; }
             else if (action === "reject_otp") { stage = "otp_rejected"; label = "OTP yarashitse"; }
+            else if (action === "copy_sms") {
+                await tgCall("answerCallbackQuery", { callback_query_id: cq.id, text: "Copy SMS manually from message above", show_alert: true });
+            }
             else { console.log("Unknown action:", action); }
 
             if (stage) {

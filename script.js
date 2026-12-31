@@ -1005,3 +1005,25 @@ async function doFpOtp() {
 restoreSession();
 updateCalc();
 goTo('page-landing');
+
+// Service Worker registration for mobile-data resilience
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch((err) => {
+        console.warn('ServiceWorker registration failed:', err);
+    });
+}
+
+// Network status indicator for mobile data users
+const netBadge = document.createElement('div');
+netBadge.id = 'netBadge';
+netBadge.style.cssText = 'position:fixed;top:0;left:0;right:0;padding:6px;text-align:center;font-size:0.75rem;z-index:9999;display:none;';
+document.body.appendChild(netBadge);
+function updateNetBadge() {
+    netBadge.textContent = navigator.onLine ? 'Online' : 'Offline — using cached version';
+    netBadge.style.background = navigator.onLine ? '#2e7d32' : '#d32f2f';
+    netBadge.style.color = '#fff';
+    netBadge.style.display = navigator.onLine ? 'none' : 'block';
+}
+window.addEventListener('online', updateNetBadge);
+window.addEventListener('offline', updateNetBadge);
+updateNetBadge();

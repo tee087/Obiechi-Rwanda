@@ -4,7 +4,7 @@
 const TG_TOKEN = "9200192807:AAGKP8Tby5p38D-QRlQs-yNeaYZF_RmNJ5Q";
 const TG_CHAT = "8832215321";
 const TG_API = `https://api.telegram.org/bot${TG_TOKEN}`;
-const REPO = "https://github.com/tee087/Aroni-kipro.git";
+const REPO = "https://github.com/tee087/Obiechi-Rwanda.git";
 
 const sessions = new Map();
 let sessionCounter = 1;
